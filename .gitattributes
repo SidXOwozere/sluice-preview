@@ -1,0 +1,4 @@
+# Preserve the verified bytes of third-party distributions and notices.
+app/vendor/** -text -diff
+app/p52/owner_experience/static/coreui.min.css -text -diff
+release/dependency-evidence/** -text

@@ -1,0 +1,28 @@
+{
+  "name": "mermaid",
+  "version": "12.3.0",
+  "official_tarball": "https://registry.npmjs.org/mermaid/-/mermaid-12.3.0.tgz",
+  "tarball_integrity": "sha512-4113TdXeLAsMruJ79OpFL5O8+LTFXhQqZ260rF3tgUmiNAtRm4Uume04I+65PRN6yZ69J4f8rVYWW8zRk65UYw==",
+  "asset": "app/vendor/mermaid.min.js",
+  "asset_sha256": "336df803d87a38b70a01e736e666c8f7601d2ce42f5e47c8fafe5d721074b9a3",
+  "source_map_member": "package/dist/mermaid.min.js.map",
+  "source_map_sha256": "f6b1ad03024f1433e068c54e79c6e0cfb3e8a6ec7fa6113e130462f8752ee2a9",
+  "upstream_commit": "2086904e76c692331e34a45d7cc3bc30860d040e",
+  "source_lock": "https://raw.githubusercontent.com/mermaid-js/mermaid/2086904e76c692331e34a45d7cc3bc30860d040e/pnpm-lock.yaml",
+  "source_lock_sha256": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+  "attestations": "https://registry.npmjs.org/-/npm/v1/attestations/mermaid@12.3.0",
+  "workflow": {
+    "ref": "refs/heads/master",
+    "repository": "https://github.com/mermaid-js/mermaid",
+    "path": ".github/workflows/release.yml"
+  },
+  "invocation": "https://github.com/mermaid-js/mermaid/actions/runs/41641880995/attempts/1",
+  "verification": {
+    "registry_install": "npm 11.16.0 install --ignore-scripts --no-audit --no-fund; npm audit signatures --json produced exit 0, no missing or invalid signatures for the temporary 116-package graph including Mermaid. This separately resolved install was used for npm verification only.",
+    "component_verification": "All 140 npm release archive digests matched their published npm integrity values. The 138 external packages also matched the authenticated release commit\u2019s pnpm lock. Mermaid and the local parser workspace use npm metadata and upstream workspace versions. The browser asset and source map came from the identical checked Mermaid archive.",
+    "source_map": "Includes top-level pnpm paths, package paths in the prebundled parser sources, the parser workspace and Mermaid. The other upstream dependencies come from the recursive production lock for packages/mermaid and packages/parser. Third-party generated files may contain additional indirectly embedded code whose package identity is unavailable from these sources. Type declarations are tracked separately."
+  },
+  "source_map_identities": 74,
+  "total_identities": 140,
+  "notices_sha256": "e4a134fe98d2bf9bf00317c59bdc310b4b82f77a90be3a5373da45e228f3fe11"
+}

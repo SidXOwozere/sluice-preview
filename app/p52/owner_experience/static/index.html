@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-coreui-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191b24">
+  <title>Project health · Sluice</title>
+  <link rel="stylesheet" href="/static/coreui.min.css" integrity="sha384-9DZ6o3pJWcTwBR8W196XizUEf2kNMD35tkeyWqOB0yzml+nZrEe/13PMCpAIrT4r">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/mermaid.js"></script>
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to project</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span><span>Sluice</span></div>
+        <div id="tabs" class="tabs nav" role="tablist" aria-label="Project views" hidden></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="problem-message" role="alert" class="notice error" hidden></div>
+      <div class="project-toolbar">
+        <div id="intro"></div>
+        <button type="button" id="change-project" class="button subtle" hidden>Change project</button>
+      </div>
+      <div id="content"><p class="loading" role="status">Opening your workspace…</p></div>
+    </main>
+  </div>
+  <dialog id="project-dialog" aria-labelledby="project-dialog-title">
+    <div class="dialog-heading"><h2 id="project-dialog-title">Change project</h2><button type="button" class="icon-button" data-close aria-label="Close project selection">×</button></div>
+    <div id="project-dialog-content"></div>
+  </dialog>
+  <dialog id="diagram-dialog" class="diagram-dialog" aria-labelledby="diagram-dialog-title">
+    <div class="dialog-heading"><h2 id="diagram-dialog-title">Project architecture</h2><button type="button" class="icon-button" data-close aria-label="Close diagram">×</button></div>
+    <div id="diagram-dialog-content"></div>
+  </dialog>
+  <div id="announcements" class="sr-only" role="status" aria-live="polite"></div>
+  <noscript><p>Enable JavaScript to open the project dashboard.</p></noscript>
+</body>
+</html>

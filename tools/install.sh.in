@@ -1,0 +1,54 @@
+#!/bin/sh
+set -eu
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+umask 077
+die() { echo "Install stopped: $*" >&2; exit 2; }
+[ "$(/usr/bin/uname -sm)" = '@PLATFORM@' ] || die 'This installer requires @PLATFORM@.'
+case '@PLATFORM@' in
+    Linux*) checksum=/usr/bin/sha256sum ;;
+    *) checksum='/usr/bin/shasum -a 256' ;;
+esac
+prefix="@DEFAULT_PREFIX@"
+case "$#" in
+    0) ;;
+    2) [ "$1" = --prefix ] || die 'Usage: sh install.sh [--prefix /new/absolute/directory]'; prefix=$2 ;;
+    *) die 'Usage: sh install.sh [--prefix /new/absolute/directory]' ;;
+esac
+case "$prefix" in
+    /*) ;;
+    *) die 'The installation directory must be an absolute path.' ;;
+esac
+[ "$prefix" != / ] && [ -n "$(basename "$prefix")" ] || die 'Choose a new installation directory.'
+case "/$prefix/" in */../*|*/./*) die 'Use a path without dot components.' ;; esac
+[ ! -e "$prefix" ] && [ ! -L "$prefix" ] || die 'That directory already exists. Choose a new version directory; keep your case store separate.'
+src=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+archive="$src/application.tar.gz"
+[ -f "$archive" ] && [ ! -L "$archive" ] || die 'application.tar.gz is missing from the extracted ZIP.'
+sum=$($checksum "$archive")
+[ "${sum%% *}" = '@PAYLOAD_SHA256@' ] || die 'The release payload differs from its published build. Extract a fresh verified ZIP.'
+parent=$(dirname -- "$prefix")
+mkdir -p "$parent"
+lock="$prefix.install-lock"
+mkdir "$lock" || die 'Another installer is active, or its lock remains. Inspect the destination before retrying.'
+stage=''
+cleanup() {
+    if [ -n "$stage" ] && [ -d "$stage" ]; then /bin/rm -rf "$stage"; fi
+    /bin/rmdir "$lock"
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+[ ! -e "$prefix" ] && [ ! -L "$prefix" ] || die 'Another installation appeared at this path.'
+stage=$(/usr/bin/mktemp -d "$parent/.architecture-assurance.XXXXXXXX")
+/usr/bin/tar -xzf "$archive" -C "$stage" || die 'Extraction failed. Check free disk space and directory access.'
+(cd "$stage" && $checksum --quiet -c MANIFEST.sha256) || die 'Installed file verification failed.'
+"$stage/bin/sluice" --version || die 'The launcher did not start. Check platform prerequisites and permissions.'
+/bin/mv "$stage" "$prefix"
+stage=''
+echo "Sluice installed in $prefix"
+if [ -x "$prefix/Start Sluice.command" ]; then
+    echo "Open \"$prefix/Start Sluice.command\" to choose a repository."
+else
+    echo "Launch: \"$prefix/bin/sluice\" --setup"
+fi
+

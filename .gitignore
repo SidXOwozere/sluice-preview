@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.env.*
+dist/
+records/
+inventory/
+build-inputs/
+qualification/evidence/
+QUALIFICATION.md
+*.zip
+*.tar.gz
+*.tar.zst
+.coverage

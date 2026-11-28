@@ -1,0 +1,11 @@
+rules:
+  - id: p1c.python.direct-eval-call
+    languages: [python]
+    message: Direct eval call syntax candidate; no vulnerability or runtime claim
+    severity: INFO
+    pattern: eval(...)
+  - id: p1c.javascript-typescript.direct-eval-call
+    languages: [javascript, typescript]
+    message: Direct eval call syntax candidate; no vulnerability or runtime claim
+    severity: INFO
+    pattern: eval(...)
