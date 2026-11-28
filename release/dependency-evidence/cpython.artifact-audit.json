@@ -1,0 +1,17 @@
+{
+  "backports": [
+    {
+      "advisory": "CVE-2026-124249",
+      "fixed_commit": "ac1d49f4fbb33941475c5aa3cb663ab39d64cb73",
+      "sha256": "2b82ea24d49f29f750228e29e8f7f1658305da3c50c4cc77b0a3398255be93de"
+    }
+  ],
+  "distribution_sha256": "81fca81fcc8a715288fd12286b66bbdaaf4a0db6818bc91826ddbcffae2ac2cf",
+  "installed_path": "runtime/bin/python3.14",
+  "kind": "git-release",
+  "name": "cpython",
+  "sha256": "76970c5d3a60d03ecb49115b2be13b8da2ebe3485da66b2c49fbd01755dd891f",
+  "upstream": "https://github.com/python/cpython",
+  "upstream_commit": "b703b2c5e704341d61e367b9b940b77ed11dded0",
+  "version": "3.14.10"
+}

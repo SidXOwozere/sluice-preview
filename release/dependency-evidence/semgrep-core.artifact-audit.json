@@ -1,0 +1,9 @@
+{
+  "installed_path": "scanners/semgrep/semgrep-core",
+  "kind": "pypi-artifact",
+  "name": "semgrep-core",
+  "package": "semgrep",
+  "sha256": "ebe3c57f05f1a3988e2ace203bcdc741745f1a4367fff22fba63cadc87ae2097",
+  "version": "1.187.0",
+  "wheel_sha256": "a44a8f486719e69fe38c451c70b4808bed5532bbcb4c25a8dd04a74617dfcca0"
+}

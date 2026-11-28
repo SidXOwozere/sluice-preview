@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+base=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+if [ "$(/usr/bin/uname -sm)" != 'Darwin arm64' ]; then
+    echo 'This Sluice installer requires a native Apple Silicon Mac. See README.md for the Linux source launcher.' >&2
+    exit 2
+fi
+python="$base/runtime/bin/python3.14"
+if [ ! -x "$python" ]; then
+    echo 'The private Python runtime is missing. Reinstall the verified ZIP into a new directory.' >&2
+    exit 2
+fi
+umask 077
+exec /usr/bin/env -i HOME="$HOME" TMPDIR="${TMPDIR:-/private/tmp}" LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin "$python" -I -S -B "$base/app/launch.py" "$@"
+

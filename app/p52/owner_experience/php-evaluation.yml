@@ -1,0 +1,6 @@
+rules:
+  - id: owner.php.direct-eval
+    languages: [php]
+    message: PHP source contains direct evaluation syntax.
+    severity: INFO
+    pattern: eval(...);
