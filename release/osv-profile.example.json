@@ -1,0 +1,24 @@
+{
+  "database": "/absolute/path/to/offline-db",
+  "executable": "/absolute/path/to/osv-scanner",
+  "executable_sha256": "b37bcdbb201c52bdb7310de945293b6a6b43e0341367f8d8cdd9a6efd42ce429",
+  "snapshots": {
+    "Go": {
+      "date": "2026-11-27",
+      "sha256": "af38a17002c6cab2b3b556a361dfaadfcf8c42251776c56b91a4efb54074bdd7"
+    },
+    "Packagist": {
+      "date": "2026-11-22",
+      "sha256": "233fcb123f571b31892daf572b1c615ea516c7111899d6e865a237ba0391d167"
+    },
+    "PyPI": {
+      "date": "2026-11-27",
+      "sha256": "3d1bb1b4959fba131e3d9d0c75dcac50728bdba783794a8f778e43a89b4ac346"
+    },
+    "npm": {
+      "date": "2026-11-23",
+      "sha256": "6ed34ad13d1fea770eb667e6b00fe75d448d33147b68dcfa6fcd40e8bf219406"
+    }
+  },
+  "version": "2.7.1"
+}

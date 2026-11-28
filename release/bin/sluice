@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+base=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+target='Darwin arm64'
+[ ! -f "$base/PLATFORM" ] || target=$(cat "$base/PLATFORM")
+if [ "$(/usr/bin/uname -sm)" != "$target" ]; then
+    echo "This Sluice installer requires $target." >&2
+    exit 2
+fi
+case "$target" in
+    'Linux aarch64'|'Linux x86_64') python=/usr/bin/python3 ;;
+    'Darwin arm64') python="$base/runtime/bin/python3.14" ;;
+    *) echo 'The Sluice installer target is invalid.' >&2; exit 2 ;;
+esac
+if [ ! -x "$python" ]; then
+    echo "The Python runtime is missing at $python. See the installation guide." >&2
+    exit 2
+fi
+umask 077
+set -- "$python" -I -S -B "$base/app/launch.py" "$@"
+case "$target" in
+    Linux*)
+        temp="${TMPDIR:-/tmp}"
+        [ "${WSL_DISTRO_NAME+x}" != x ] || set -- "WSL_DISTRO_NAME=$WSL_DISTRO_NAME" "$@"
+        ;;
+    *) temp="${TMPDIR:-/private/tmp}" ;;
+esac
+exec /usr/bin/env -i HOME="$HOME" TMPDIR="$temp" LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin "$@"
+

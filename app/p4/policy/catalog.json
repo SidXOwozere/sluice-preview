@@ -1,0 +1,183 @@
+[
+  {
+    "id": "ISO-42010@2022-11-07",
+    "version": "2022-11-07",
+    "status": "reference",
+    "strength": "recommendation",
+    "source": "https://www.iso.org/standard/74393.html",
+    "title": "Software, systems and enterprise — Architecture description",
+    "context": "architecture descriptions, viewpoints, models",
+    "text": "Describes the structure of architectural descriptions and the concepts used in them. Its scope distinguishes the description from the entity described.",
+    "verification": "A sourced ADR describes expectations. A separate observation is needed for a behavior claim.",
+    "tools": [
+      "Existing decision record and scoped evidence review"
+    ],
+    "exception_process": "The accountable owner must adopt an applicable local rule before enforcement.",
+    "limitations": "Metadata/abstract only. Format is left open. No ticket service or harness conformance assessment.",
+    "registry_source": "architecture-fitness-p0/experiments/p1d/standards/registry.json",
+    "source_sha256": "sha256:a9139ff8a29c27283611466e7cec7fca2ac820c6ea9c18e322e339019c568714"
+  },
+  {
+    "id": "ISO-42030@2019-07-24",
+    "version": "2019-07-24",
+    "status": "reference",
+    "strength": "recommendation",
+    "source": "https://www.iso.org/standard/73436.html",
+    "title": "Software, systems and enterprise — Architecture evaluation framework",
+    "context": "enterprise, systems, software architecture evaluation",
+    "text": "Covers recording evaluations against stakeholder purposes and considering risks when making architecture decisions.",
+    "verification": "Evaluate alternatives under the frozen incident predicates and report their limitations to the owner.",
+    "tools": [
+      "Existing decision record and scoped evidence review"
+    ],
+    "exception_process": "The accountable owner must adopt an applicable local rule before enforcement.",
+    "limitations": "Metadata/abstract only. Pin this published edition. The ISO catalogue marks it for revision. No local decision or approval authority follows.",
+    "registry_source": "architecture-fitness-p0/experiments/p1d/standards/registry.json",
+    "source_sha256": "sha256:25a90b67bd7b522df91a22eb2f2814839d6220ea15acc20020596485f1dd24dc"
+  },
+  {
+    "id": "ISO-25010@2023-11-15",
+    "version": "2023-11-15",
+    "status": "reference",
+    "strength": "recommendation",
+    "source": "https://www.iso.org/standard/78176.html",
+    "title": "Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model",
+    "context": "ICT product quality, software product quality",
+    "text": "Provides nine product-quality characteristics for structuring requirements and evaluation.",
+    "verification": "Identify the affected property of the ticket service and attach the case-specific predicate and oracle.",
+    "tools": [
+      "Existing decision record and scoped evidence review"
+    ],
+    "exception_process": "The accountable owner must adopt an applicable local rule before enforcement.",
+    "limitations": "Metadata/abstract only. Characteristic count supplies no weights, fitness percentage, business requirement or particular HTTP response.",
+    "registry_source": "architecture-fitness-p0/experiments/p1d/standards/registry.json",
+    "source_sha256": "sha256:41b7916b2a9d2da261cd55ae06424a8f18f3242b0bfff042c134d66799033dab"
+  },
+  {
+    "id": "ISO-25020@2019-07-12",
+    "version": "2019-07-12",
+    "status": "reference",
+    "strength": "recommendation",
+    "source": "https://www.iso.org/standard/72117.html",
+    "title": "Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Quality measurement framework",
+    "context": "product, service and data quality measurement",
+    "text": "Addresses selecting and constructing measures, performing measurements and interpreting results, including reliability and validity considerations.",
+    "verification": "Define status and durable-row count per fault. Evaluate the two together and retain the observation boundary.",
+    "tools": [
+      "Existing decision record and scoped evidence review"
+    ],
+    "exception_process": "The accountable owner must adopt an applicable local rule before enforcement.",
+    "limitations": "Metadata/abstract only. No population precision, universal threshold, or evidence that the fixture models production.",
+    "registry_source": "architecture-fitness-p0/experiments/p1d/standards/registry.json",
+    "source_sha256": "sha256:fd093f0688b76b6cccc578ba671c48860b936e48133cb1657d7a263161e6d743"
+  },
+  {
+    "id": "ISO-25030@2019-08-28",
+    "version": "2019-08-28",
+    "status": "reference",
+    "strength": "recommendation",
+    "source": "https://www.iso.org/standard/72116.html",
+    "title": "Systems and software engineering — Systems and software quality requirements and evaluation (SQuaRE) — Quality requirements framework",
+    "context": "quality requirements for systems, software and data",
+    "text": "Covers eliciting, defining, using and governing quality requirements and the use of objective criteria by independent evaluators.",
+    "verification": "Identify the origin and scope of a quality concern and reserve the business owner's authority.",
+    "tools": [
+      "Existing decision record and scoped evidence review"
+    ],
+    "exception_process": "The accountable owner must adopt an applicable local rule before enforcement.",
+    "limitations": "Metadata/abstract only. Functional requirements are outside this standard's stated scope. Specific behavior and measures derive from the freeze.",
+    "registry_source": "architecture-fitness-p0/experiments/p1d/standards/registry.json",
+    "source_sha256": "sha256:5a0db85560d669c907e331c1d36715ce18eca1783b6dc58c04516cc953dd3217"
+  },
+  {
+    "id": "OMG-SACM-23@2023-10",
+    "version": "2023-10",
+    "status": "reference",
+    "strength": "recommendation",
+    "source": "https://www.omg.org/spec/SACM/2.3/PDF",
+    "title": "Structured Assurance Case Metamodel (SACM)",
+    "context": "assurance arguments, evidence references, counterarguments",
+    "text": "An asserted evidence relation connects cited evidence to a claim. Section 11.13 describes a counter flag on asserted relationships. Section 11.16 models context for an assertion.",
+    "verification": "Use distinct records for an assertion, its scoped support and counterevidence. This is conceptual borrowing.",
+    "tools": [
+      "Existing decision record and scoped evidence review"
+    ],
+    "exception_process": "The accountable owner must adopt an applicable local rule before enforcement.",
+    "limitations": "No SACM serialization, metamodel conformance, authenticated provenance or automatic truth judgment demonstrated.",
+    "registry_source": "architecture-fitness-p0/experiments/p1d/standards/registry.json",
+    "source_sha256": "sha256:8004a2ee2e3469552ae199deea22e44ec86a1d4769948bdce4782c7220de3012"
+  },
+  {
+    "id": "OPA-REGO@sha256:0a7a0680ccc72b5b9faea7db916cd1a51436084920286fd17d9033a2acfb4f86",
+    "version": "sha256:0a7a0680ccc72b5b9faea7db916cd1a51436084920286fd17d9033a2acfb4f86",
+    "status": "reference",
+    "strength": "recommendation",
+    "source": "https://www.openpolicyagent.org/docs/policy-language",
+    "title": "Policy Language",
+    "context": "policy evaluation, decision adapter integration",
+    "text": "Rego evaluates structured input and supports undefined results or an explicit default.",
+    "verification": "Encode an explicit unresolved outcome and pin inputs. Rules cannot by themselves establish the origin of input evidence.",
+    "tools": [
+      "Existing decision record and scoped evidence review"
+    ],
+    "exception_process": "The accountable owner must adopt an applicable local rule before enforcement.",
+    "limitations": "Living documentation. A later HTML digest may differ. No local OPA execution or performance advantage demonstrated by this reference.",
+    "registry_source": "architecture-fitness-p0/experiments/p1d/standards/registry.json",
+    "source_sha256": "sha256:0a7a0680ccc72b5b9faea7db916cd1a51436084920286fd17d9033a2acfb4f86"
+  },
+  {
+    "id": "OPA-INTEGRATION@sha256:f9c796378da77d77e19bedc6e7ffa00221c2e858c4949a8e7ea3cf6da65ab79b",
+    "version": "sha256:f9c796378da77d77e19bedc6e7ffa00221c2e858c4949a8e7ea3cf6da65ab79b",
+    "status": "reference",
+    "strength": "recommendation",
+    "source": "https://www.openpolicyagent.org/docs/integration",
+    "title": "Integrating OPA",
+    "context": "policy evaluation, decision adapter integration",
+    "text": "A successful REST evaluation may return HTTP 200 without a result key for an undefined decision.",
+    "verification": "An adapter must inspect the decision payload and preserve missing evidence.",
+    "tools": [
+      "Existing decision record and scoped evidence review"
+    ],
+    "exception_process": "The accountable owner must adopt an applicable local rule before enforcement.",
+    "limitations": "Living documentation. A later HTML digest may differ. No local OPA execution or performance advantage demonstrated by this reference.",
+    "registry_source": "architecture-fitness-p0/experiments/p1d/standards/registry.json",
+    "source_sha256": "sha256:f9c796378da77d77e19bedc6e7ffa00221c2e858c4949a8e7ea3cf6da65ab79b"
+  },
+  {
+    "id": "ADAP-PREDICTION@0.2",
+    "version": "0.2",
+    "status": "approved",
+    "strength": "mandatory",
+    "source": "experiments/OPERATIONAL-FITNESS-REVIEW-PROTOCOL.md",
+    "reviewed_source": "experiments/OPERATIONAL-FITNESS-REVIEW-PROTOCOL-v0.2-reviewed.md",
+    "reviewed_sha256": "3b380b3407fa696b87438431fd8a99c345a02d847429784cb253c1c958e4ef2f",
+    "approval_source": "experiments/protocol-amendments/operational-fitness-v0.2/HUMAN-REVIEW.md",
+    "source_sha256": "f839bd5b7f24d499ed2c9a1d550d7155acf037c23a855dffd647a22ba22bc746",
+    "approval_sha256": "402724d51f13288f96656a59e4ae6522ef5d0c847b62d61f60311eb7d0ab01da",
+    "context": "Future newly commissioned experimental reviews explicitly using the controlled v0.2 pilot.",
+    "text": "For material decisions, lock a falsifiable prediction and obtain independent challenge before experimental approval.",
+    "verification": "Follow Gates 1–6. Record materiality, prior exposure, pre-result lock, independent observation and verification, and each reviewer's actual effort.",
+    "tools": [
+      "Versioned decision docket",
+      "Prediction digest and observation ledger",
+      "Independent challenge"
+    ],
+    "exception_process": "Hold an unmet gate. Refer a change of pilot conditions to the protocol owner and sponsor."
+  },
+  {
+    "id": "PLAIN-LANGUAGE@0.1",
+    "version": "0.1",
+    "status": "draft",
+    "strength": "recommendation",
+    "source": "human-centred-assurance-v0.1/README.md",
+    "source_sha256": "8223cabe8be7e3263d239315caae9212a613262875edc761173e204e4d05a423",
+    "context": "Stakeholder conversations and engineering handoffs in this platform.",
+    "text": "Ask one material question per turn. Distinguish observations, proposals and decisions and link their sources.",
+    "verification": "Read the stakeholder reply against the seven fields and trace each consequential claim to its source.",
+    "tools": [
+      "Plain-language review packet",
+      "Independent walkthrough"
+    ],
+    "exception_process": "Refer changes to the human reviewer of the interaction contract."
+  }
+]

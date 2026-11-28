@@ -1,0 +1,29 @@
+{
+  "rules_sha256": "c4fd6dcaee1ef7573fa7c1056dfa1e58f64e6c6f1a55692d33fd542436d2be54",
+  "argv_template": [
+    "semgrep",
+    "scan",
+    "--config",
+    "semgrep-direct-eval.yml",
+    "--oss-only",
+    "--metrics=off",
+    "--disable-version-check",
+    "--no-git-ignore",
+    "--no-rewrite-rule-ids",
+    "--no-error",
+    "--no-trace",
+    "--disable-nosem",
+    "--json",
+    "--jobs",
+    "1",
+    "--timeout",
+    "5",
+    "--timeout-threshold",
+    "1",
+    "--max-memory",
+    "512",
+    "--max-target-bytes",
+    "1048576",
+    "<explicit-derived-regular-source-paths>"
+  ]
+}

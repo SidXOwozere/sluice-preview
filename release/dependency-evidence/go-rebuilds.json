@@ -1,0 +1,38 @@
+{
+  "gitleaks": {
+    "binary_sha256": "fa5ad1c35cf30382c4412cb74458deb505815ce502b0512642715a248bf7a7ad",
+    "go_mod_sha256": "167e23799fa540a2725facadb4fd8e9d4b71072523e32a910a7ce822f772b7dc",
+    "go_sum_sha256": "8c25d7f4934ed56e5c717f61c0ca42d75cdbb5ab2fcb848ef9c55df02d8852b2",
+    "go_toolchain": "1.27.4",
+    "identical_rebuild": true,
+    "known_advisory_matches": 0,
+    "network": "denied during build",
+    "source": {
+      "Hash": "8d1f98c7967eb1e79cb44ac6241a124e145d2165",
+      "Ref": "refs/tags/v8.30.1",
+      "URL": "https://github.com/zricethezav/gitleaks",
+      "VCS": "git"
+    },
+    "source_module": "github.com/zricethezav/gitleaks/v8",
+    "source_sum": "h1:PmEvCfVI7ti9dV3s5aMZUY7sS2GxRvG3yzih7E+cS3w=",
+    "source_version": "v8.30.1"
+  },
+  "osv-scanner": {
+    "binary_sha256": "b37bcdbb201c52bdb7310de945293b6a6b43e0341367f8d8cdd9a6efd42ce429",
+    "go_mod_sha256": "89b490ba5afc6af4936b07b31f8897b897e1d7256d2d77007bcd5ac7a129d24e",
+    "go_sum_sha256": "c6ad3dd1843fff44a864131505bf5d602d8e704d0de436efe6efda190b801752",
+    "go_toolchain": "1.27.4",
+    "identical_rebuild": true,
+    "known_advisory_matches": 0,
+    "network": "denied during build",
+    "source": {
+      "Hash": "02f96a40691c2d155fdda799af436e111231e365",
+      "Ref": "refs/tags/v2.7.1",
+      "URL": "https://github.com/google/osv-scanner",
+      "VCS": "git"
+    },
+    "source_module": "github.com/google/osv-scanner/v2",
+    "source_sum": "h1:U7tpL4Gjajxb/laKd9Is1YswSZVu/mbLhReVlUpi57g=",
+    "source_version": "v2.7.1"
+  }
+}
