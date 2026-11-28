@@ -369,7 +369,6 @@ textarea { display: block; resize: vertical; }
 .assurance-tally { margin-block: 0 12px; font-weight: 650; }
 .assurance-gates { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; align-items: start; }
 .assurance-gates > details { min-width: 0; }
-.assurance-gates > details[open] { grid-column: 1 / -1; }
 @media (max-width: 650px) { .assurance-gates { grid-template-columns: 1fr; } }
 @media print { .assurance-gates { display: none; } }
 @media (max-width: 820px) {

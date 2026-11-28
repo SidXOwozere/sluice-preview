@@ -80,12 +80,22 @@ def prepare(folder, project, entry, state, evidence, case, *, previous=None, pat
         if (not isinstance(previous, str) or not sources.COMMIT_SHA.fullmatch(previous) or previous == commit
                 or not isinstance(path, str) or not implementation(path)):
             raise ValueError('Select an exact earlier commit and one admitted implementation file.')
-        if sources.git(root, 'merge-base', commit, previous, limit=256).decode('ascii').strip() != previous:
+        try:
+            resolved = sources.git(root, 'rev-parse', '--verify', previous+'^{commit}', limit=256).decode('ascii').strip()
+        except sources.GitCommandError as exc:
+            raise ValueError('Could not find that commit in this checkout. Enter a local ancestor commit or clear both fields to use the first parent.') from exc
+        if resolved != previous:
+            raise ValueError('Use the exact SHA of the earlier commit.')
+        try:
+            ancestor = sources.git(root, 'merge-base', commit, previous, limit=256).decode('ascii').strip()
+        except sources.GitCommandError as exc:
+            raise ValueError('Could not establish shared history in this checkout. Enter an ancestor commit or clear both fields to use the first parent.') from exc
+        if ancestor != previous:
             raise ValueError('The restoration commit must be an ancestor of the assessed commit.')
     else:
         try:
             previous = sources.git(root,'rev-parse','--verify',commit+'^1^{commit}',limit=256).decode('ascii').strip()
-        except ValueError as exc:
+        except sources.GitCommandError as exc:
             raise ValueError('The commit has no available first parent.') from exc
         if not sources.COMMIT_SHA.fullmatch(previous):
             raise ValueError('The commit has no available first parent.')

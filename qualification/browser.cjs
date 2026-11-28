@@ -74,6 +74,28 @@ async function role(name) {
   return text;
 }
 
+async function assuranceDrawerLayout() {
+  const originalViewport = page.viewportSize();
+  const gates = page.locator('.assurance-gates');
+  const drawer = gates.locator(':scope > details').filter({has:page.locator('#assurance-gate-G5')});
+  const summary = drawer.locator('summary').first();
+  await summary.waitFor();
+  for (const width of [1320, 600]) {
+    await page.setViewportSize({...originalViewport, width});
+    const before = await drawer.boundingBox();
+    const grid = await gates.boundingBox();
+    if (width > 650) assert.ok(before.width < grid.width * .51);
+    else assert.ok(Math.abs(before.width - grid.width) <= 1);
+    await summary.click();
+    const after = await drawer.boundingBox();
+    assert.ok(Math.abs(after.width - before.width) <= 1, 'opening G5 must preserve its column width');
+    assert.ok(Math.abs(after.x - before.x) <= 1, 'opening G5 must preserve its column position');
+    assert.ok(after.height > before.height);
+    await summary.click();
+  }
+  await page.setViewportSize(originalViewport);
+}
+
 async function viewRouting(model) {
   const ownerURL = page.url();
   await role('Architect');
@@ -256,6 +278,7 @@ async function exercise() {
   await dependency.click();
   await page.locator('#role-view').getByText(/No dependencies to scan/).first().waitFor();
   json('empty-lock-osv-receipt.json',skippedOsv);
+  await assuranceDrawerLayout();
   await viewRouting(initial);
   const firstDiagram = await views(initial,'application');
   await printReport();
@@ -270,6 +293,10 @@ async function exercise() {
   } else {
     assert.equal(initial.preflight.available,true,initial.preflight.reason);
     const approved = await signOff(initial);
+    await decline(approved,'prepare-g3',{
+      revision:approved.revision, previous:'f'.repeat(40), path:'count.cjs'
+    },'g3-missing-restore-commit');
+    assert.match(read('g3-missing-restore-commit.json').response.error,/could not find that commit/i);
     await decline(approved,'run-native',{...permission,revision:approved.revision},'native-unsigned-execution');
     node = await approve(approved,/approve and run checks/i,'run-native','Developer');
     const evidence = await get('/api/health/' + node.id + '/evidence');

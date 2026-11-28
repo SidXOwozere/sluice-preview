@@ -73,6 +73,10 @@ def admission_priority(name):
     return (4, len(path.parts), name)
 
 
+class GitCommandError(ValueError):
+    """A Git command exited unsuccessfully after its local output was captured."""
+
+
 def git(root, *args, limit=2_000_000, input_stream=None):
     env = {'PATH':os.environ.get('PATH','/usr/bin:/bin'), 'HOME':'/nonexistent', 'GIT_CONFIG_NOSYSTEM':'1',
            'GIT_CONFIG_GLOBAL':'/dev/null', 'GIT_NO_LAZY_FETCH':'1', 'GIT_NO_REPLACE_OBJECTS':'1', 'GIT_OPTIONAL_LOCKS':'0', 'GIT_TERMINAL_PROMPT':'0', 'LC_ALL':'C'}
@@ -95,7 +99,9 @@ def git(root, *args, limit=2_000_000, input_stream=None):
                 finally:process.wait(timeout=2)
             raise
         if process.returncode:
-            raise ValueError('Could not read this committed standalone Git repository.')
+            if os.fstatvfs(out.fileno()).f_bavail == 0:
+                raise ValueError('Sluice ran out of temporary storage while reading Git. Free space or restart with TMPDIR on a local disk with room, then retry.')
+            raise GitCommandError('Could not read this committed standalone Git repository.')
         if out.tell() > limit:
             raise ValueError('Repository read exceeds the bounded inventory limit.')
         out.seek(0)
